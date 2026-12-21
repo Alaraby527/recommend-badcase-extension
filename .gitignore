@@ -1,0 +1,29 @@
+# 默认不提交本地业务资料、配置、旧文档或历史构建；只放行发布所需内容。
+/*
+!/.gitignore
+!/README.md
+!/apps/
+/apps/*
+!/apps/extension/
+/apps/extension/*
+!/apps/extension/*.mjs
+!/apps/extension/content.js
+!/apps/extension/*.html
+!/apps/extension/panel.css
+!/apps/extension/manifest.json
+!/release/
+/release/*
+!/release/安装说明.md
+!/release/AI 使用提示词.md
+!/release/docs/
+/release/docs/*
+!/release/docs/rules-complete.md
+!/release/docs/model-judgment-revision.md
+!/release/docs/rule-table-review.md
+!/tests/
+/tests/*
+!/tests/*.test.mjs
+!/tools/
+/tools/*
+!/tools/package-extension.py
+.DS_Store

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>推荐 Badcase 检查</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="panel-heading">
+          <h1>批量评测</h1>
+        <div class="panel-tools">
+          <button id="settings" class="outline" disabled>设置</button>
+          <button id="collapse" class="outline" disabled>收起</button>
+        </div>
+      </div>
+      <p id="configuration">正在读取本地配置…</p>
+    </header>
+
+    <section class="card" aria-label="查询条件">
+      <div class="fields">
+        <label for="id" id="id-label">商品 ID</label>
+        <input id="id" type="text" autocomplete="off" spellcheck="false" aria-describedby="id-error">
+        <textarea id="devices" rows="3" autocomplete="off" spellcheck="false" aria-describedby="devices-format devices-error" hidden></textarea>
+        <span id="devices-format" class="meta" hidden>每行一个，或用逗号分隔</span>
+        <p class="error" id="devices-error" hidden></p>
+        <p class="error" id="id-error" hidden></p>
+        <div class="time-range">
+          <div><label for="start">开始时间</label><input id="start" type="datetime-local" aria-describedby="start-error"><p class="error" id="start-error" hidden></p></div>
+          <div><label for="end">结束时间</label><input id="end" type="datetime-local" aria-describedby="end-error"><p class="error" id="end-error" hidden></p></div>
+        </div>
+        <div id="profile-field" hidden>
+          <label for="profile">用户类型</label>
+          <select id="profile">
+            <option value="">待确认</option>
+            <option value="new">新用户</option>
+            <option value="existing">老用户</option>
+          </select>
+          <p class="error" id="profile-error" hidden></p>
+        </div>
+      </div>
+      <div id="model-field" hidden>
+        <label class="inline-field model-toggle"><input id="use-model" type="checkbox" aria-describedby="model-scope">模型辅助</label>
+        <details class="model-disclosure">
+          <summary>模型范围与数据说明</summary>
+          <p id="model-scope" class="meta"></p>
+        </details>
+      </div>
+      <div class="actions">
+        <button id="start-batch" type="button" hidden disabled>开始评测</button>
+        <button id="cancel-batch" type="button" class="outline" hidden>取消评测</button>
+        <button id="fill" class="outline" disabled>填入查询条件</button>
+        <button id="footprint" class="outline" hidden disabled>填写足迹日期</button>
+        <button id="check" disabled>检查当前页</button>
+      </div>
+      <label id="receipt-field" class="inline-field" hidden><input id="receipt" type="checkbox">已核对当前结果属于本次查询</label>
+      <label id="recommendation-complete-field" class="inline-field" hidden><input id="recommendation-complete" type="checkbox">已核对推荐前两刷的坑位均已加载</label>
+      <label id="complete-field" class="inline-field" hidden><input id="complete" type="checkbox"><span id="complete-label">已核对映射结果区的全部记录均已加载</span></label>
+      <p id="operation" role="status">正在确认目标页…</p>
+      <section id="batch-progress" class="batch-progress" aria-live="polite" hidden>
+        <div class="progress-heading"><strong id="progress-phase">准备评测</strong><span id="progress-elapsed">0 秒</span></div>
+        <progress id="progress-bar" max="1" value="0"></progress>
+        <p id="progress-message" class="meta"></p>
+        <p id="progress-rules" class="meta" hidden></p>
+        <p id="progress-timings" class="meta" hidden></p>
+      </section>
+    </section>
+
+    <section id="visual" class="card" hidden>
+      <h2>图片与标题复核</h2>
+      <p>用于商品体感重复判定。查看前两刷的商品头图或清单封面及标题，按行号记录相似卡片。</p>
+      <details><summary>查看卡片行号</summary><ol id="visual-cards" class="coverage"></ol></details>
+      <p><label for="pairs">相似卡片行号</label></p>
+      <input id="pairs" type="text" autocomplete="off" placeholder="例如 1-2, 6-8">
+      <label class="inline-field"><input id="reviewed" type="checkbox">已看完相关卡片</label>
+      <button id="review-visual" type="button" disabled>应用图文复核</button>
+    </section>
+
+    <section id="report" class="card" aria-live="polite" hidden></section>
+
+  </main>
+</body>
+</html>

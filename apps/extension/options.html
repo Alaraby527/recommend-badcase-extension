@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>推荐 Badcase 检查 · 设置</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="options.mjs"></script>
+</head>
+<body>
+  <main>
+    <header><h1>推荐 Badcase 检查设置</h1></header>
+    <section class="card">
+      <h2>模型 API</h2>
+      <p class="meta">支持兼容 Chat Completions 的服务。保存后，可在批量评测面板按批开启。</p>
+      <div class="fields">
+        <label for="model-endpoint">API 地址</label>
+        <input id="model-endpoint" type="url" placeholder="https://服务域名/v1" autocomplete="off" spellcheck="false">
+        <label for="model-name">模型名称</label>
+        <input id="model-name" type="text" autocomplete="off" spellcheck="false">
+        <label for="model-key">API Key</label>
+        <input id="model-key" type="password" autocomplete="off" spellcheck="false" aria-describedby="model-key-help">
+        <span id="model-key-help" class="meta">密钥保存在当前浏览器。已配置时留空可沿用同一 API 地址的密钥。</span>
+        <label for="model-confidence">消费价格判断置信分阈值</label>
+        <input id="model-confidence" type="number" min="1" max="100" step="1" value="90" aria-describedby="model-confidence-help">
+        <span id="model-confidence-help" class="meta">仅用于消费价格：等级0合理、1边界、2明显偏离、3极端偏离。默认置信分90；等级1或证据歧义交人工。其他规则直接按具体条件判断，不统一打分。图片检查需模型支持图片。</span>
+        <label for="weather-endpoint">天气查询接口（可选）</label>
+        <input id="weather-endpoint" type="url" placeholder="https://天气服务/lookup" autocomplete="off">
+        <label for="weather-key">天气接口密钥（可选）</label>
+        <input id="weather-key" type="password" autocomplete="off">
+        <span class="meta">仅发送已有地区和推荐日期。接口接收 POST {region,date}，返回 {available:true,region,date,minimumC,maximumC,source}。留空不查询天气；日期和农历仍可本地查询。</span>
+      </div>
+      <div class="actions">
+        <button id="save-model" disabled>保存 API 设置</button>
+        <button id="test-model" class="outline" disabled>用合成数据测试连接</button>
+        <button id="clear-model" class="outline" disabled>清除 API 设置</button>
+      </div>
+      <p class="meta" id="model-message" role="status"></p>
+    </section>
+
+    <section class="card">
+      <label for="config">本机页面映射与规则 JSON</label>
+      <p class="meta" id="settings-help">首次使用请在目标页打开扩展，选择「在当前页绑定控件」。保存时按 Edge 提示授权站点。</p>
+      <textarea id="config" rows="18" spellcheck="false" autocomplete="off" aria-describedby="settings-help"></textarea>
+      <div class="actions">
+        <button id="save" disabled>保存并授权站点</button>
+      </div>
+      <p id="settings-message" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
