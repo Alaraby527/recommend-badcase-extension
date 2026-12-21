@@ -4,7 +4,7 @@
 
 ## 下载与使用
 
-打开[最新发布](https://github.com/Alaraby527/recommend-badcase-extension/releases/latest)或[直接下载安装包](https://github.com/Alaraby527/recommend-badcase-extension/releases/latest/download/badcase-extension.zip)。请选择 `badcase-extension.zip`，不要下载 GitHub 自动生成的 **Source code**。私有仓库需要登录拥有访问权限的 GitHub 账号。解压后，在浏览器扩展管理页使用「加载解压缩的扩展」，选择包含 `manifest.json` 的 `extension` 文件夹。
+打开[最新发布](https://github.com/Alaraby527/recommend-badcase-extension/releases/latest)或[直接下载安装包](https://github.com/Alaraby527/recommend-badcase-extension/releases/latest/download/badcase-extension.zip)。请选择 `badcase-extension.zip`，不要下载 GitHub 自动生成的 **Source code**。安装包可公开下载；访问和评测业务页面仍需本人获得相应授权。解压后，在浏览器扩展管理页使用「加载解压缩的扩展」，选择包含 `manifest.json` 的 `extension` 文件夹。
 
 - [安装说明](release/安装说明.md)
 - [发给 AI 的安装与使用提示词](<release/AI 使用提示词.md>)
