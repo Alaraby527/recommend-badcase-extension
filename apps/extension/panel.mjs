@@ -1,4 +1,5 @@
 import { assessDevice } from './batch.mjs';
+import { deviceDisplayStatus, reportStatusLabel } from './conclusion.mjs';
 import { validateInput } from './review.mjs';
 import { validateConfig } from './config.mjs';
 import { evaluate } from './engine.mjs';
@@ -330,7 +331,7 @@ function renderCheck(check, modelReview, confirmModel, refresh) {
 function render(result, container = report) {
   container.dataset.status = result.status;
   container.replaceChildren(
-    textNode('h2', result.status),
+    textNode('h2', reportStatusLabel(result.status, result)),
     textNode('p', `检查于 ${new Date().toLocaleString()} · 配置 ${config.version}`, 'meta')
   );
   if (result.reason) container.append(textNode('p', result.reason));
@@ -627,7 +628,7 @@ function modelFacts(item, evidence) {
 
 function appendDevice(groups, id, deviceResult, existingRow) {
   const { status, findings, modelReview, error, confirmModel, confirmRule } = deviceResult;
-  const displayStatus = status === '未判定' && findings ? '存疑' : status;
+  const displayStatus = deviceDisplayStatus(status, findings);
   const row = existingRow ?? groups.get(displayStatus).insertRow();
   const wasOpen = existingRow?.querySelector('.device-details')?.open;
   row.replaceChildren();

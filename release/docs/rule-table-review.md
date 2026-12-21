@@ -1,6 +1,6 @@
 # 当前规则总表
 
-v0.6.8。完整条件与保留的试算边界见[全部26条判断逻辑](rules-complete.md)，模型输出与价格等级见[模型判断规则](model-judgment-revision.md)。
+v0.6.9。完整条件与保留的试算边界见[全部26条判断逻辑](rules-complete.md)，模型输出与价格等级见[模型判断规则](model-judgment-revision.md)。
 
 | 规则 | 执行方式 | 关键条件 |
 |---|---|---|

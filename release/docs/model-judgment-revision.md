@@ -1,4 +1,4 @@
-# 按具体情况判定及价格分级 · v0.6.8
+# 按具体情况判定及价格分级 · v0.6.9
 
 2026-12-08。用户要求“具体情况具体判断，不是所有case都需要打分”。当前提示词事实源为 `extension/model.mjs` 的 `assessmentInstructions`；完整业务口径见[全部规则](rules-complete.md)。旧统一S五档方案停止使用。
 

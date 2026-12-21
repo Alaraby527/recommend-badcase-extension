@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXTENSION = ROOT / 'apps' / 'extension'
 RELEASE = ROOT / 'release'
 EXTENSION_FILES = '''assistant.mjs background.mjs batch.mjs bind.mjs config.mjs content.js
-    context-tools.mjs engine.mjs example.mjs manifest.json model.mjs options.html options.mjs
+    conclusion.mjs context-tools.mjs engine.mjs example.mjs manifest.json model.mjs options.html options.mjs
     page.mjs panel.css panel.html panel.mjs popup.html popup.mjs qax-rules.mjs qax.mjs review.mjs
     rule-criteria.mjs session-config.mjs session.mjs time.mjs'''.split()
 RELEASE_FILES = ('安装说明.md', 'AI 使用提示词.md', 'docs/rules-complete.md',

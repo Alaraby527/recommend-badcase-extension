@@ -1,6 +1,6 @@
 # 发给 AI 的提示词
 
-请帮我在本机 Edge 或 Chrome 安装并使用「推荐 Badcase 检查」。从 https://github.com/Alaraby527/recommend-badcase-extension/releases/latest 下载最新版附件 `badcase-extension.zip`，不要下载 GitHub 自动生成的 Source code。若我已提供安装包，可以用它；仓库初始版本为 v0.6.8，安装时以下载的 Release 版本为准。先读包内《安装说明》和 `docs/rules-complete.md`，不要自行重写规则或补猜证据。
+请帮我在本机 Edge 或 Chrome 安装并使用「推荐 Badcase 检查」。从 https://github.com/Alaraby527/recommend-badcase-extension/releases/latest 下载最新版附件 `badcase-extension.zip`，不要下载 GitHub 自动生成的 Source code。若我已提供安装包，可以用它；仓库初始版本为 v0.6.9，安装时以下载的 Release 版本为准。先读包内《安装说明》和 `docs/rules-complete.md`，不要自行重写规则或补猜证据。
 
 1. 解压后，在浏览器的扩展管理页开启开发者模式，选择「加载解压缩的扩展」或同名选项，加载包含 `manifest.json` 的 `extension` 文件夹。确认扩展已启用，且版本与下载的 Release 一致。如果你无法操作本机浏览器，或遇到登录、安装、站点授权或公司浏览器限制，请告诉我下一步要点哪里，由我操作或确认，不要绕过限制。
 2. 只在我指定且有权限访问的业务页操作。首次使用点击扩展的「在当前页绑定控件」；如果出现「自动识别 QAX 控件」，可以用它，核对设置后请我确认目标站点授权。回到业务页刷新，确认右侧出现「批量评测」。没有可用映射或结果区未正确识别，就先指出缺什么，不要硬跑。

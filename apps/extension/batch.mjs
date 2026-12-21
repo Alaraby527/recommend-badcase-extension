@@ -1,4 +1,5 @@
 import { evaluate } from './engine.mjs';
+import { conclusionStatus } from './conclusion.mjs';
 import { interactWithPage, pageInputs } from './page.mjs';
 import { evaluateSession } from './session.mjs';
 import { assertModelPermission, modelAssessments } from './model.mjs';
@@ -195,8 +196,7 @@ async function assessDeviceOnce({ config, context, filters, profile, model, sign
     const result = {
       findings: localFindings,
       modelReview,
-      status: modelReview?.pending && findings.status !== '命中 Badcase' ? '评测中' : findings.status === '命中 Badcase' ? '不通过'
-        : findings.status === '未命中' ? '通过' : findings.status === '未执行' ? '未执行' : findings.status === '无适用检查项' ? '范围外' : '未判定'
+      status: conclusionStatus(findings, { modelPending: Boolean(modelReview?.pending) })
     };
     const manualChecks = {};
     const recalculate = () => {
@@ -204,8 +204,7 @@ async function assessDeviceOnce({ config, context, filters, profile, model, sign
         profile, reviewed: false, pairs: [], modelChecks: modelReview?.assessments, manualChecks,
         ...(modelReview?.reason && review?.evidence && { modelError: modelReview.reason })
       });
-      result.status = modelReview?.pending && result.findings.status !== '命中 Badcase' ? '评测中' : result.findings.status === '命中 Badcase' ? '不通过'
-        : result.findings.status === '未命中' ? '通过' : result.findings.status === '未执行' ? '未执行' : result.findings.status === '无适用检查项' ? '范围外' : '未判定';
+      result.status = conclusionStatus(result.findings, { modelPending: Boolean(modelReview?.pending) });
     };
     if (config.session) result.confirmRule = (ruleId, matches) => {
       const check = result.findings.checks.find(check => check.rule.id === ruleId);
